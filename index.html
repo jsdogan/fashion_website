@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stilistle Alışveriş</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Değişkenleri - Görseldeki Renk Paletine Göre Güncellendi */
+        :root {
+            --bg-primary: #F7F1E7;       /* Genel Arka Plan: Açık Bej/Krem (Görseldeki gibi) */
+            --bg-secondary: #EAE0D7;     /* İçerik Kutuları Arka Planı: Hafif Koyu Bej */
+            --text-dark: #3A2F2B;        /* Koyu Metin Rengi (Görseldeki kahverengi tonu) */
+            --text-light: #F7F1E7;       /* Açık Metin Rengi (Koyu arka planlar için) */
+            --accent-color: #7B4B27;     /* Vurgu Rengi: Koyu Kahve (Görseldeki gibi) */
+            --button-hover: #5D3A1F;     /* Buton Hover Rengi */
+
+            /* Fontlar */
+            --font-heading: 'Playfair Display', serif; /* Başlıklar için (daha zarif) */
+            --font-body: 'Poppins', sans-serif;       /* Metinler için (modern ve okunabilir) */
+        }
+        
+        /* GENEL SİTE STİLLERİ */
+        body {
+            font-family: var(--font-body); /* Tüm metinler için varsayılan font */
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* İçeriği merkezde tutar */
+            min-height: 100vh; /* Minimum tam ekran yüksekliği */
+        }
+        .container {
+            width: 100%;
+            max-width: 1100px; /* Daha geniş bir kapsayıcı (görselden esinlenerek) */
+            padding: 0 40px; /* Yanlardan boşluk */
+        }
+        
+        /* HEADER - Logo ve Menü */
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between; /* Öğeleri iki yana yasla */
+            align-items: center;
+            padding: 30px 0; /* Üst ve alttan boşluk */
+        }
+        .brand-name {
+            font-family: var(--font-heading);
+            font-size: 1.8em; /* Görseldeki gibi daha zarif */
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+        .main-nav {
+            display: flex;
+            gap: 30px; /* Menü öğeleri arası boşluk */
+        }
+        .main-nav a {
+            font-family: var(--font-body);
+            font-size: 1.0em;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 5px 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .main-nav a:hover {
+            color: var(--accent-color); /* Hover efekti */
+        }
+
+        /* HERO SECTION STİLİ */
+        .hero-section {
+            display: flex; /* İçeriği yatayda hizalamak için */
+            align-items: center; /* Dikeyde ortala */
+            gap: 50px; /* Metin ve görsel arası boşluk */
+            padding: 80px 0;
+            margin-bottom: 50px;
+            background-color: var(--bg-primary); /* Arka plan rengini ana renk yapıyoruz */
+            color: var(--text-dark);
+        }
+        .hero-content {
+            flex: 1; /* Mevcut alanı doldurmasını sağlar */
+        }
+        .hero-slogan {
+            font-family: var(--font-heading); /* Başlık fontu */
+            font-size: 3.8em; /* Daha büyük ve etkileyici */
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 20px 0;
+            color: var(--accent-color); /* Görseldeki gibi koyu kahverengi */
+        }
+        .hero-subtext {
+            font-family: var(--font-body);
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            max-width: 500px;
+        }
+        /* Görselin placeholder alanına düzgün sığması için */
+        .hero-image-placeholder .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Görseli bozmadan kutuyu tamamen doldurur */
+            display: block;
+            border-radius: 15px; /* Placeholder ile aynı şık yuvarlak köşeyi alır */
+        }
+        /* Scroll Indicator - Minimal Design */
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--accent-color);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .scroll-indicator:hover {
+            color: var(--button-hover);
+            transform: translateY(2px);
+        }
+        
+        /* Double Down Arrow Icon */
+        .double-arrow {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            align-items: center;
+        }
+        
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid currentColor;
+        }
+        
+        /* Subtle pulsing animation */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        
+        .double-arrow {
+            animation: pulse 2s infinite;
+        }
+        
+        .scroll-indicator:hover .double-arrow {
+            animation: none;
+        }
+        
+        /* Text styling */
+        .scroll-text {
+            font-family: var(--font-body);
+            font-size: 0.9em;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-image-placeholder {
+            flex: 1; /* Boş alanı doldurur */
+            background-color: #D3C1AE; /* Görseldeki sağdaki büyük görselin arka planı gibi */
+            border-radius: 15px; /* Hafif yuvarlak köşeler */
+            min-height: 600px; /* Yeterince büyük görünmesi için */
+            position: relative; /* İçine görsel eklenecekse konumlandırma için */
+            overflow: hidden; /* Taşmaları engeller */
+        }
+        /* Eğer gerçek bir görsel eklerseniz bu stil kullanılabilir */
+        /*
+        .hero-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        */
+
+        /* ÜRÜN KUTULARI (Görselden Esinlenerek Güncellendi) */
+        .tavsiye-kutu, .urun-kutu {
+            background-color: var(--bg-secondary); /* Hafif koyu bej arka plan */
+            border-radius: 10px; /* Daha belirgin yuvarlaklık */
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); /* Daha belirgin gölge */
+            display: flex; /* İçeriği hizalamak için */
+            flex-direction: column; /* Dikey sıralama */
+            align-items: center; /* İçeriği ortala */
+            text-align: center;
+        }
+        .tavsiye-kutu {
+            border: none; /* Artık çerçeve yok, sadece renk ayrımı */
+            background-color: var(--bg-secondary); /* Haftanın tavsiyesi için farklı ton */
+        }
+        .urun-gorsel {
+            width: 100%;
+            max-width: 450px; /* Increased width for better display */
+            height: 450px; /* Increased height to match width for square aspect ratio */
+            background-color: #CFC1B1; /* Daha açık gri-bej yer tutucu */
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: block;
+            overflow: hidden; /* Ensure images don't overflow the container */
+            position: relative; /* For proper image positioning */
+        }
+        
+        .urun-gorsel img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Show the full square image without cropping */
+            object-position: center; /* Center the image within the container */
+            display: block;
+            border-radius: 8px; /* Match the container's border radius */
+        }
+        
+        /* Portrait frame for 1080x1920 images */
+        .urun-gorsel.portrait {
+            max-width: 300px; /* Adjusted for portrait aspect ratio */
+            height: 500px; /* Portrait height (300x500 ≈ 1080x1920 ratio) */
+            margin: 0 auto 25px auto; /* Center the portrait container */
+        }
+        
+        .urun-gorsel.portrait img {
+            object-fit: cover; /* Use cover for portrait images to fill the frame nicely */
+        }
+        .caption {
+            font-size: 1.15em; /* Daha belirgin başlık */
+            font-weight: 500;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: var(--text-dark);
+        }
+        .affiliate-link {
+            display: inline-block; /* Butonun içeriğine göre genişlemesi için */
+            padding: 15px 40px; /* Daha büyük buton */
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px; /* Daha modern yuvarlaklık */
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: 10px; /* Açıklamadan sonra boşluk */
+        }
+        .affiliate-link:hover {
+            background-color: var(--button-hover);
+        }
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        /* RESPONSIVE DESIGN - MEDIA QUERIES */
+        
+        /* Tablet and smaller screens (768px and below) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px; /* Reduce side padding for mobile */
+            }
+            
+            .header {
+                padding: 20px 0; /* Reduce header padding */
+                flex-direction: column; /* Stack logo and nav vertically */
+                gap: 20px;
+            }
+            
+            .brand-name {
+                font-size: 1.5em; /* Slightly smaller on mobile */
+            }
+            
+            .main-nav {
+                gap: 20px; /* Reduce nav gap */
+            }
+            
+            .main-nav a {
+                font-size: 0.9em; /* Slightly smaller nav text */
+            }
+            
+            /* HERO SECTION - Mobile Layout Changes */
+            .hero-section {
+                flex-direction: column; /* Stack content vertically */
+                gap: 30px; /* Reduce gap between text and image */
+                padding: 40px 0; /* Reduce padding */
+                text-align: center; /* Center align content */
+            }
+            
+            .hero-slogan {
+                font-size: 2.5em; /* Significantly smaller for mobile */
+                line-height: 1.2;
+                margin-bottom: 15px;
+            }
+            
+            .hero-subtext {
+                font-size: 1em; /* Slightly smaller text */
+                line-height: 1.6;
+                margin-bottom: 20px;
+                max-width: 100%; /* Use full width on mobile */
+            }
+            
+            .hero-button {
+                padding: 12px 25px; /* Slightly smaller button */
+                font-size: 0.9em;
+            }
+            
+            .hero-image-placeholder {
+                min-height: 300px; /* Much smaller height for mobile */
+                width: 100%;
+                max-width: 400px; /* Limit max width */
+                margin: 0 auto; /* Center the image */
+            }
+            
+            /* Product boxes mobile optimization */
+            .tavsiye-kutu, .urun-kutu {
+                padding: 20px; /* Reduce padding */
+                margin-bottom: 30px;
+            }
+            
+            .urun-gorsel {
+                height: 320px; /* Increased for better display on mobile */
+                max-width: 320px; /* Increased width to match height */
+                margin: 0 auto 25px auto; /* Center the square container */
+            }
+            
+            .urun-gorsel img {
+                height: 100%; /* Ensure image fills the container on mobile */
+            }
+            
+            /* Portrait frame mobile styles */
+            .urun-gorsel.portrait {
+                max-width: 250px; /* Smaller portrait on mobile */
+                height: 400px; /* Proportional height for mobile */
+            }
+            
+            .caption {
+                font-size: 1em; /* Slightly smaller caption */
+                margin-bottom: 15px;
+            }
+            
+            .affiliate-link {
+                padding: 12px 25px; /* Smaller buttons */
+                font-size: 0.9em;
+            }
+            
+            h2 {
+                font-size: 1.5em; /* Smaller headings */
+                margin-bottom: 20px;
+            }
+            
+            /* Scroll indicator mobile styles */
+            .scroll-indicator {
+                gap: 6px; /* Smaller gap on mobile */
+                margin-top: 15px;
+            }
+            
+            .arrow {
+                border-left-width: 6px; /* Smaller arrows on mobile */
+                border-right-width: 6px;
+                border-top-width: 8px;
+            }
+            
+            .scroll-text {
+                font-size: 0.8em; /* Smaller text on mobile */
+            }
+        }
+        
+        /* Small mobile screens (480px and below) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px; /* Even less padding for small screens */
+            }
+            
+            .header {
+                padding: 15px 0;
+            }
+            
+            .brand-name {
+                font-size: 1.3em;
+            }
+            
+            .main-nav {
+                gap: 15px;
+            }
+            
+            .main-nav a {
+                font-size: 0.85em;
+                padding: 3px 8px;
+            }
+            
+            .hero-section {
+                padding: 30px 0;
+                gap: 25px;
+            }
+            
+            .hero-slogan {
+                font-size: 2em; /* Even smaller for very small screens */
+                line-height: 1.1;
+            }
+            
+            .hero-subtext {
+                font-size: 0.9em;
+                line-height: 1.5;
+            }
+            
+            .hero-image-placeholder {
+                min-height: 250px; /* Even smaller */
+            }
+            
+            .tavsiye-kutu, .urun-kutu {
+                padding: 15px;
+                margin-bottom: 25px;
+            }
+            
+            .urun-gorsel {
+                height: 280px; /* Increased for better display on small mobile */
+                max-width: 280px; /* Increased width to match height */
+                margin: 0 auto 20px auto; /* Center the square container */
+            }
+            
+            .urun-gorsel img {
+                height: 100%; /* Ensure image fills the container on small mobile */
+            }
+            
+            /* Portrait frame small mobile styles */
+            .urun-gorsel.portrait {
+                max-width: 200px; /* Even smaller portrait on small mobile */
+                height: 320px; /* Proportional height for small mobile */
+            }
+            
+            .affiliate-link {
+                padding: 10px 20px;
+                font-size: 0.85em;
+            }
+            
+            /* Scroll indicator small mobile styles */
+            .scroll-indicator {
+                gap: 5px; /* Even smaller gap for small mobile */
+                margin-top: 12px;
+            }
+            
+            .arrow {
+                border-left-width: 5px; /* Even smaller arrows */
+                border-right-width: 5px;
+                border-top-width: 7px;
+            }
+            
+            .scroll-text {
+                font-size: 0.75em; /* Even smaller text */
+            }
+        }
+        
+        /* Large screens (1200px and above) */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1300px; /* Allow wider content on large screens */
+            }
+            
+            .hero-slogan {
+                font-size: 4.2em; /* Even larger on big screens */
+            }
+            
+            .hero-image-placeholder {
+                min-height: 700px; /* Taller on large screens */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <a href="#" class="brand-name">Stilistle Alışveriş</a>
+            <nav class="main-nav">
+                <a href="#ilham-bolumu">İlham</a>
+                <a href="#linkler-bolumu">Linkler</a>
+            </nav>
+        </header>
+
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-slogan">
+                    Zarif Gardırobun <br>Kısayolu
+                </h1>
+                <p class="hero-subtext">
+                    Gereksiz trend gürültüsünü kestik. Sadece zamansız ve kaliteli parçaların, onaylanmış linkleri burada. Stilistle alışveriş deneyiminize hoş geldiniz.
+                </p>
+                <a href="#ilham-bolumu" class="scroll-indicator">
+                    <div class="double-arrow">
+                        <div class="arrow"></div>
+                        <div class="arrow"></div>
+                    </div>
+                    <div class="scroll-text">Keşfetmeye Başla</div>
+                </a>
+            </div>
+            <div class="hero-image-placeholder">
+                <img src="hero-gorseli.jpg" alt="Zarif Gardırop Görseli" class="hero-image">
+            </div>
+        </div>
+
+        <div class="tavsiye-kutu" id="ilham-bolumu"> <h2>✨ Haftanın Stil Tavsiyesi</h2>
+            
+            <div class="urun-gorsel">
+                <img src="stil_tavsiye.JPG" alt="haftanin_stil_tavsiyesi" class="tavsiye-kutu">
+                </div>
+            
+            <p class="caption">
+                Bu sezon mutlaka edinmeniz gereken o zamansız parça. Gardırobunuzu dönüştürecek dokunuş için hemen inceleyin
+            </p>
+
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_1.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                Bu yüksek bel, dökümlü krem pantolon; zahmetsiz şıklığın tanımı. Hem ofis stiline zarif bir dokunuş katar hem de hafta sonu kombinlerinde rahat ama sofistike bir hava yaratır. Bel kısmındaki kemer detayı, silueti kusursuz biçimde vurgularken, geniş paçaları modern ve özgüvenli bir görünüm sunar. Dolabınızda bir kez yer verdiğinizde, her sezon tekrar tekrar kullanmak isteyeceğiniz ikonik bir parça olacaktır.
+            </p>
+
+            <a href="https://ty.gl/pr3axzolwghs6" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_2.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                Sonbahar stilinizin merkezinde yer alacak zamansız bir parça. Modern kesimiyle rahatlığı ve şıklığı aynı anda sunarken, koyu mavi tonu mevsimin sıcak paletiyle mükemmel uyum yakalar. Gündüz kahve molasında sneakers ile casual bir hava yaratırken, akşam bir blazer ile kolayca sofistike bir görünüme dönüşür. Her adımda konforu ve stili birlikte arayanlar için ideal.
+            </p>
+
+            <a href="https://ty.gl/qv2n99553wpil" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_3.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                Kahve tonlu loafer, konfor ve şıklığı aynı anda sunarak günlük stilinizin en kurtarıcı parçalarından biri oluyor. Yumuşak süet dokusu ve zarif detayları sayesinde hem casual kombinlere sıcak bir dokunuş katıyor hem de şehir sokaklarında modern bir görünüm sağlıyor. Çorapla ya da yalın ayak tercih ederek farklı stillere uyarlayabileceğiniz bu loafer, her adımda sofistike bir rahatlık vadediyor.
+            </p>
+
+            <a href="https://ty.gl/owt7wa2z0f2n1" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_4.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                Beyaz uzun ceket, sade görünümüne rağmen kombini bir anda toparlayan parçalardan. Boyu bileğe kadar uzandığı için hem elbiselerle hem de pantolonlarla dengeli duruyor. Mevsim geçişlerinde hafif ama koruyucu yapısıyla işlevsel, rengi sayesinde de dolabınızdaki hemen her tonla kolayca uyum sağlıyor. Hem şıklık hem pratiklik arayanlar için ideal bir seçim.
+            </p>
+
+            <a href="https://ty.gl/e3hfrp2fl8kyg" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_5.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                Siyah külotlu çorap, kış aylarında etek ve elbiselerinizin vazgeçilmezi. Soğuk havalarda bacaklarınızı sıcak tutarken, şık ve pürüzsüz görünümüyle kombinlerinizi tamamlar. Gardırobunuzda her stile uyum sağlayacak temel bir parça olarak, hem rahat hem de işlevsel bir çözüm sunar. Minimal detaylarla zarafeti yakalayan bu çorap, kış kombinlerinize sofistike bir dokunuş katıyor.
+            </p>
+
+            <a href="https://ty.gl/ms9sdihf6l6q8" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_6.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                Gri crop ceket, günlük kombinlerde tarzınızı anında yükselten bir parça. Hem kot hem de eteklerle kolayca kombinlenebilir, hafif yapısıyla hareket özgürlüğü sunar. Gardırobunuza ekleyeceğiniz bu ceket, minimalist ve modern bir stil yaratırken, katmanlı kış ve sonbahar kombinlerine işlevsellik katar. Kısa kesimi sayesinde bel hattını vurgular, kombinlerinize dengeli ve şık bir hava katar            </p>
+
+            <a href="https://ty.gl/hocx2yilmlaq9" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+        <div class="urun-kutu" id="linkler-bolumu"> <h2>🖤 Favori Seçkilerimiz</h2>
+            <div class="urun-gorsel portrait">
+                <img src="story_7.jpg" alt="Favori Seçkimiz" class="portrait-image">
+                </div>
+            
+            <p class="caption">
+                jean, gardırobunuzun klasik ve vazgeçilmez parçası. Rahat kesimi ve kaliteli kumaşıyla gün boyu konfor sağlarken, hemen her üst ile kolayca kombinlenebilir. Hem casual hem şık stillerde işlevsel bir çözüm sunar; kotun zamansız tasarımı, tarzınıza her zaman güvenilir bir dokunuş ekler. Levi’s ile basit bir kombini bile ikonik hale getirebilirsiniz.           </p>
+
+            <a href="https://ty.gl/qv2n99553wpil" class="affiliate-link">
+                Mağazada Gör
+            </a>
+        </div>
+
+
+        </div>
+    
+    <script>
+        // Smooth scroll functionality for the scroll indicator
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            
+            if (scrollIndicator) {
+                scrollIndicator.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
